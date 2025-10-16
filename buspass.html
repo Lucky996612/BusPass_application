@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bus Pass Application</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      margin: 0;
+      padding: 0;
+    }
+
+    .page {
+      display: none;
+      height: 100vh;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    .active {
+      display: flex;
+    }
+
+    .container {
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      width: 320px;
+      text-align: center;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    button {
+      width: 100%;
+      background: #0078d7;
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    button:hover {
+      background: #005fa3;
+    }
+
+    h1, h2 {
+      color: #005fa3;
+    }
+
+    .bus-info {
+      background: #e3f2fd;
+      border-radius: 12px;
+      padding: 20px;
+      width: 90%;
+      max-width: 600px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .logout-btn {
+      background: #ff4d4d;
+    }
+
+    .logout-btn:hover {
+      background: #d93d3d;
+    }
+
+    footer {
+      text-align: center;
+      color: #333;
+      padding: 15px;
+      background: #f0f0f0;
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login Page -->
+  <div id="loginPage" class="page active">
+    <div class="container">
+      <h2>Login to Bus Pass</h2>
+      <input type="text" id="username" placeholder="Enter Username" required>
+      <input type="password" id="password" placeholder="Enter Password" required>
+      <button onclick="login()">Login</button>
+      <p id="message" style="color:red; font-weight:bold;"></p>
+    </div>
+  </div>
+
+  <!-- Home Page -->
+  <div id="homePage" class="page">
+    <h1>🚌 Bus Pass Application</h1>
+    <div class="bus-info">
+      <h2>Welcome to EasyBus!</h2>
+      <p>Apply for a new bus pass or renew your existing one easily.</p>
+      <p><strong>Available Routes:</strong> Vijayawada ↔ Guntur, Vizag ↔ Rajahmundry, Chennai ↔ Bangalore</p>
+      <button>Apply for Bus Pass</button>
+      <button>Renew Pass</button>
+      <button>View Pass Status</button><br><br>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 EasyBus Application | All Rights Reserved
+  </footer>
+
+  <script>
+    function login() {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const message = document.getElementById('message');
+
+      // Dummy credentials for testing
+      const validUser = "test_user01";
+      const validPass = "Test@1234";
+
+      if (username === validUser && password === validPass) {
+        alert("✅ Login Successful!");
+        showPage('homePage');
+      } else {
+        message.textContent = "❌ Invalid Username or Password!";
+      }
+    }
+
+    function logout() {
+      alert("You have been logged out.");
+      showPage('loginPage');
+      document.getElementById('username').value = '';
+      document.getElementById('password').value = '';
+      document.getElementById('message').textContent = '';
+    }
+
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
